@@ -51,7 +51,7 @@ class EEGDataset(Dataset):
         x_data = self.X[idx].clone()
         if self.is_training:
             # Data Augmentation (Noise & Masking)
-            x_data += torch.randn_like(x_data) * 0.05
+            x_data += torch.randn_like(x_data) * 0.08
             mask = torch.rand(128) > 0.10
             x_data[:, ~mask] = 0.0
         return x_data, self.y[idx], self.groups[idx]
